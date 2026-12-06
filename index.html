@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIASOTAC TECHNOLOGIE | Informatique et électronique</title>
+<meta name="description" content="NIASOTAC TECHNOLOGIE : ordinateurs, électronique et accessoires. Prix en FCFA, commande par WhatsApp.">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0f1a30; --line:#1d2e50;
+  --text:#9cc9ff; --muted:#7ba6dc; --head:#6db3ff;
+  --navy:#1f4e9c; --orange:#f58220; --ink:#07101f;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font);min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+h1,h2,h3{color:var(--head);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:20;background:rgba(7,13,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px 0}
+.logo{background:#fff;border-radius:10px;padding:2px 8px;display:flex}
+.logo img{height:44px;width:auto;display:block}
+nav{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
+nav a:hover{color:var(--orange)}
+.cart-btn{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;color:var(--head)}
+.cart-btn b{color:var(--orange)}
+@media(max-width:720px){nav{display:none}.cart-btn{margin-left:auto}}
+
+/* Hero : le monogramme NT est l'élément mémorable */
+.hero{position:relative;overflow:hidden;padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.mono{position:absolute;right:-2%;top:50%;transform:translateY(-50%);font:800 clamp(220px,38vw,460px)/.8 var(--font);letter-spacing:-.06em;user-select:none;pointer-events:none;z-index:0}
+.mono .n{color:var(--navy);opacity:.55}
+.mono .t{color:var(--orange);opacity:.85}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,6vw,60px);max-width:14ch}
+.hero p{max-width:46ch;margin:18px 0 28px;color:var(--text);font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border-radius:10px;padding:12px 22px;font-weight:700;cursor:pointer;border:1px solid transparent}
+.btn.main{background:var(--orange);color:var(--ink)}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.line{border-color:var(--navy);color:var(--head);background:transparent}
+.btn.line:hover{background:var(--surface)}
+
+/* Catalogue */
+section{padding:56px 0}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:24px}
+h2{font-size:clamp(24px,3.4vw,34px)}
+.search{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;width:min(320px,100%)}
+.search::placeholder{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer;color:var(--text)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shot{aspect-ratio:4/3;background:#0b1526;display:grid;place-items:center;font:800 54px var(--font);letter-spacing:-.05em}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot span:first-child{color:var(--navy)}.shot span:last-child{color:var(--orange)}
+.info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font-size:17px}
+.info small{color:var(--muted)}
+.price{margin-top:auto;padding-top:8px;font-weight:800;color:var(--head);font-size:18px}
+.add{margin:0 16px 16px;background:var(--orange);color:var(--ink);border:0;border-radius:10px;padding:10px;font-weight:700;cursor:pointer}
+.add:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.empty{color:var(--muted);padding:24px 0}
+
+/* Réassurance */
+.trust{background:var(--surface);border-block:1px solid var(--line)}
+.trust ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.trust li{border-left:3px solid var(--orange);padding-left:14px}
+.trust h3{font-size:16px;margin-bottom:4px}
+.trust p{color:var(--muted);font-size:14px}
+
+/* Pied de page */
+footer{padding:48px 0 32px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+footer h3{font-size:16px;margin-bottom:10px}
+footer p,footer li{color:var(--muted);font-size:14px}
+footer ul{list-style:none;padding:0;display:grid;gap:6px}
+.todo{color:var(--orange)}
+.copy{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;font-size:13px;color:var(--muted)}
+
+/* Panier */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(400px,100%);background:var(--surface);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:40;display:flex;flex-direction:column;padding:20px}
+.drawer.open{transform:none}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:none}
+.veil.open{display:block}
+.drawer header{position:static;background:none;border:0;display:flex;justify-content:space-between;align-items:center;padding:0 0 12px}
+.lines{flex:1;overflow:auto;display:grid;gap:12px;align-content:start}
+.line-item{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:14px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:800;color:var(--head);padding:14px 0}
+.note{color:var(--orange);font-size:13px;min-height:20px;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#accueil" aria-label="NIASOTAC TECHNOLOGIE, accueil"><img src="logo.jpg" alt="NIASOTAC TECHNOLOGIE"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#produits">Produits</a>
+      <a href="#garanties">Garanties</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-label="Ouvrir le panier">Panier <b id="count">0</b></button>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="accueil">
+    <div class="mono" aria-hidden="true"><span class="n">N</span><span class="t">T</span></div>
+    <div class="wrap">
+      <h1>Informatique et électronique, livrées vite.</h1>
+      <p>Choisissez vos produits, vérifiez les prix en FCFA et envoyez votre commande directement sur WhatsApp.</p>
+      <div class="cta">
+        <a class="btn main" href="#produits">Voir les produits</a>
+        <a class="btn line" href="#contact">Nous contacter</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="produits">
+    <div class="wrap">
+      <div class="top">
+        <h2>Nos produits</h2>
+        <input class="search" id="q" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Catégories"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="trust" id="garanties">
+    <div class="wrap">
+      <ul>
+        <li><h3>Livraison Express</h3><p>Vos commandes arrivent rapidement.</p></li>
+        <li><h3>Garantie 3 ou 6 mois</h3><p>Selon le produit, matériel Grade A+.</p></li>
+        <li><h3>Commande par WhatsApp</h3><p>Votre panier part en un message.</p></li>
+        <li><h3>Prix en FCFA</h3><p>Pas de conversion, pas de surprise.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>NIASOTAC TECHNOLOGIE</h3>
+        <p>Boutique d'informatique, d'électronique et de produits technologiques.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>Adresse : <span class="todo">à renseigner</span></li>
+          <li>Téléphone : <span class="todo">à renseigner</span></li>
+          <li>Email : <span class="todo">à renseigner</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Informations légales</h3>
+        <ul>
+          <li>RCCM : <span class="todo">à renseigner</span></li>
+          <li>IFU : <span class="todo">à renseigner</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© <span id="year"></span> NIASOTAC TECHNOLOGIE. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
+  <header><h2>Votre panier</h2><button class="chip" id="closeCart">Fermer</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="total"><span>Total</span><span id="total">0 FCFA</span></div>
+  <p class="note" id="note" role="status"></p>
+  <button class="btn main" id="order">Commander sur WhatsApp</button>
+</aside>
+
+<script>
+/* ====== À MODIFIER ======
+   1) WHATSAPP : numéro au format international, sans + ni espaces (ex. "229XXXXXXXX")
+   2) PRODUCTS : remplacez les exemples par vos vrais produits.
+      img : nom du fichier image (ex. "images/pc1.jpg") ou null
+      price : nombre en FCFA (ex. 250000) ; null = prix à renseigner
+*/
+const WHATSAPP = "22996145557";
+const PRODUCTS = [
+  { id:1, name:"Produit exemple 1", cat:"Ordinateurs",  price:null, warranty:"Garantie à renseigner", img:null },
+  { id:2, name:"Produit exemple 2", cat:"Ordinateurs",  price:null, warranty:"Garantie à renseigner", img:null },
+  { id:3, name:"Produit exemple 3", cat:"Accessoires",  price:null, warranty:"Garantie à renseigner", img:null },
+  { id:4, name:"Produit exemple 4", cat:"Accessoires",  price:null, warranty:"Garantie à renseigner", img:null }
+];
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("fr-FR") + " FCFA";
+let cat = "Tous", query = "", cart = [];
+
+$("year").textContent = new Date().getFullYear();
+
+function renderChips(){
+  const cats = ["Tous", ...new Set(PRODUCTS.map(p => p.cat))];
+  $("chips").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+}
+function renderGrid(){
+  const list = PRODUCTS.filter(p => (cat==="Tous"||p.cat===cat) && p.name.toLowerCase().includes(query));
+  $("grid").innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <div class="shot">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<span>N</span><span>T</span>`}</div>
+      <div class="info"><h3>${p.name}</h3><small>${p.warranty}</small>
+        <div class="price">${p.price==null ? "Prix à renseigner" : fmt(p.price)}</div></div>
+      <button class="add" data-id="${p.id}" ${p.price==null?"disabled":""}>Ajouter au panier</button>
+    </article>`).join("") : `<p class="empty">Aucun produit trouvé. Essayez un autre mot ou une autre catégorie.</p>`;
+}
+function renderCart(){
+  const n = cart.reduce((s,i)=>s+i.q,0);
+  $("count").textContent = n;
+  $("lines").innerHTML = cart.length ? cart.map(i => `
+    <div class="line-item"><div><strong>${i.p.name}</strong>
+      <div class="qty"><button data-d="-1" data-id="${i.p.id}" aria-label="Moins">−</button>${i.q}<button data-d="1" data-id="${i.p.id}" aria-label="Plus">+</button></div></div>
+      <span>${fmt(i.p.price*i.q)}</span></div>`).join("") : `<p class="empty">Votre panier est vide. Ajoutez un produit pour commencer.</p>`;
+  $("total").textContent = fmt(cart.reduce((s,i)=>s+i.p.price*i.q,0));
+}
+function toggleCart(open){
+  $("drawer").classList.toggle("open",open); $("veil").classList.toggle("open",open);
+  $("drawer").setAttribute("aria-hidden",!open);
+}
+
+$("chips").onclick = e => { const c = e.target.dataset.c; if(c){ cat=c; renderChips(); renderGrid(); } };
+$("q").oninput = e => { query = e.target.value.trim().toLowerCase(); renderGrid(); };
+$("grid").onclick = e => {
+  const id = +e.target.dataset.id; if(!id) return;
+  const p = PRODUCTS.find(x=>x.id===id), hit = cart.find(i=>i.p.id===id);
+  hit ? hit.q++ : cart.push({p,q:1}); renderCart(); toggleCart(true);
+};
+$("lines").onclick = e => {
+  const id = +e.target.dataset.id, d = +e.target.dataset.d; if(!id) return;
+  const it = cart.find(i=>i.p.id===id); it.q += d;
+  if(it.q<=0) cart = cart.filter(i=>i!==it); renderCart();
+};
+$("openCart").onclick = () => toggleCart(true);
+$("closeCart").onclick = $("veil").onclick = () => toggleCart(false);
+document.addEventListener("keydown", e => { if(e.key==="Escape") toggleCart(false); });
+$("order").onclick = () => {
+  if(!cart.length){ $("note").textContent = "Ajoutez au moins un produit avant de commander."; return; }
+  if(!WHATSAPP){ $("note").textContent = "Numéro WhatsApp à renseigner dans index.html (variable WHATSAPP)."; return; }
+  const lines = cart.map(i => `- ${i.p.name} x${i.q} : ${fmt(i.p.price*i.q)}`).join("\n");
+  const total = fmt(cart.reduce((s,i)=>s+i.p.price*i.q,0));
+  const msg = `Bonjour NIASOTAC TECHNOLOGIE, je souhaite commander :\n${lines}\nTotal : ${total}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+};
+
+renderChips(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
